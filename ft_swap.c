@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_swap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:36:19 by imoufid           #+#    #+#             */
-/*   Updated: 2026/11/28 13:22:46 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/03 21:08:24 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,13 @@ void	ft_swap(t_stack **head)
 
 void	ft_swap_a(t_stack **stack_a)
 {
-	swap(stack_a);
+	ft_swap(stack_a);
 	write(1, "sa\n", 3);
 }
 
 void	ft_swap_b(t_stack **stack_b)
 {
-	swap(stack_b);
+	ft_swap(stack_b);
 	write(1, "sb\n", 3);
 }
 
@@ -49,7 +49,7 @@ void	ft_swap_ab(t_stack **stack_a, t_stack **stack_b)
 	if ((!stack_a || !*stack_a || !(*stack_a)->next) || (!stack_b || !*stack_b
 			|| !(*stack_b)->next))
 		return ;
-	swap(stack_a);
-	swap(stack_b);
+	ft_swap(stack_a);
+	ft_swap(stack_b);
 	write(1, "ss\n", 3);
 }
