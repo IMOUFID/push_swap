@@ -6,13 +6,13 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:47:58 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/03 11:49:53 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/05 15:00:00 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-char    *substr(char const *s)
+static char    *substr(char const *s)
 {
     char *str;
     size_t i;
@@ -20,7 +20,7 @@ char    *substr(char const *s)
     if (!s)
         return (NULL);
     i = 0;
-    while (s[i] != ' ')
+    while (s[i] && s[i] != ' ')
         i++;
     str = malloc(i + 1);
     if (!str)
@@ -32,7 +32,7 @@ char    *substr(char const *s)
     return (str);
 }
 
-size_t  count(const char *s)
+static size_t  count(const char *s)
 {
     size_t  i;
     size_t  n;
@@ -72,15 +72,15 @@ void    *free_all(char **str, int i)
 char    **split(char *str)
 {
     char**  res;
-    size_t      n;
-    int         i;
+    size_t      i;
 
-    n = count(str);
-    if (n == 0)
+    i = count(str);
+    if (i == 0)
         return (NULL);
-    res = malloc(sizeof(char *) * (n + 1));
+    res = malloc(sizeof(char *) * (i + 1));
     if (!res)
         return (NULL);
+    i = 0;
     while (*str)
     {
         while (*str && *str == ' ')
@@ -94,11 +94,11 @@ char    **split(char *str)
         while (*str && *str != ' ')
             str++;
     }
-    res[i] == NULL;
+    res[i] = NULL;
     return (res);
 }
 
-int ft_atoi(char *str)
+int ft_atoi(char *str, int *check)
 {
     int i;
     long res;
@@ -116,7 +116,12 @@ int ft_atoi(char *str)
     while (str[i])
     {
         res = (res * 10) + (str[i] - '0');
+        if (i == 10)
+            check = 1;
         i++;
     }
-    return (res * signe);
+    res = res * signe;
+    if (res > 2147483647 || res < -2147483648)
+        check = 1;
+    return (res);
 }
