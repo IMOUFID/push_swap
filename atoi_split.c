@@ -6,7 +6,7 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:47:58 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/05 15:00:00 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/05 19:32:27 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ static size_t  count(const char *s)
             return (0);
         if (s[i] >= '0' && s[i] <= '9' && (s[i + 1] == '+' || s[i + 1] == '-'))
             return (0);
-        if ((s[i] == '+' || s[i] == '-') && (s[i + 1] == '+' || s[i + 1] == '-'))
+        if ((s[i] == '+' || s[i] == '-') && (s[i + 1] < '0' || s[i + 1] > '9'))
             return (0);
         if (s[i] >= '0' && s[i] <= '9'
                     && (i == 0 || s[i - 1] == ' '
@@ -58,15 +58,17 @@ static size_t  count(const char *s)
     return (n);
 }
 
-void    *free_all(char **str, int i)
+void    free_split(char **str)
 {
-    while (i > 0)
+    int i;
+
+    i = 0;
+    while (str[i])
     {
-        i--;
         free(str[i]);
+        i++;
     }
     free(str);
-    return (NULL);
 }
 
 char    **split(char *str)
@@ -89,7 +91,7 @@ char    **split(char *str)
             break;
         res[i] = substr(str);
         if (!res[i])
-            return (free_all(res, i));
+            return (free_split(res), NULL);
         i++;
         while (*str && *str != ' ')
             str++;
@@ -117,11 +119,11 @@ int ft_atoi(char *str, int *check)
     {
         res = (res * 10) + (str[i] - '0');
         if (i == 10)
-            check = 1;
+            *check = 1;
         i++;
     }
     res = res * signe;
     if (res > 2147483647 || res < -2147483648)
-        check = 1;
+        *check = 1;
     return (res);
 }
