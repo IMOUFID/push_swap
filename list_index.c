@@ -6,11 +6,27 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:17:10 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/05 11:24:34 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/06 18:38:32 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void    ft_lstclear(t_stack **lst, int e)
+{
+    t_stack *tmp;
+    while (*lst)
+    {
+        tmp = (*lst)->next;
+        free (*lst);
+        *lst = tmp;
+    }
+    if (e)
+    {
+        write (2, "Error\n", 6);
+        exit(1);
+    }
+}
 
 static int ft_comp(const char *str1, const char *str2)
 {
@@ -26,17 +42,20 @@ static int ft_comp(const char *str1, const char *str2)
 
 int    check_flags(char *argv)
 {
+    int i;
+
+    i = 0;
     if (ft_comp("--simple", argv))
-        return (1);
+        i = 1;
     if (ft_comp("--medium", argv))
-        return (2);
+        i = 2;
     if (ft_comp("--complex", argv))
-        return (3);
+        i = 3;
     if (ft_comp("--adaptive", argv))
-        return (4);
+        i = 0;
     if (ft_comp("--bench", argv))
-        return (5);
-    return (0);
+        i = 4;
+    return (i);
 }
 
 int    list_index(t_stack **lst)
@@ -45,9 +64,7 @@ int    list_index(t_stack **lst)
     t_stack *tmp;
     size_t  i;
     size_t  j;
-    
-    // if (!lst || !*lst)
-    //     return (0);
+
     head = *lst;
     while (head)
     {
@@ -63,9 +80,24 @@ int    list_index(t_stack **lst)
             tmp = tmp->next;
         }
         if (j >= 2)
-            return (0);
+            return (1);
         head->index = i;
         head = head->next;
     }
-    return (1);
+    return (0);
+}
+
+void    free_all(char ***str, int i, int e)
+{
+    while (i > 0)
+    {
+        i--;
+        free_split(str[i]);
+    }
+    free (str);
+    if (e)
+    {
+        write (2, "Error\n", 6);
+        exit(1);
+    }
 }

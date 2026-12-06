@@ -6,7 +6,7 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 06:21:18 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/05 11:31:32 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/06 18:08:53 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,13 @@ void				ft_reverse_ra(t_stack **stack_a);
 void				ft_reverse_rb(t_stack **stack_b);
 void				ft_reverse_rr(t_stack **stack_a, t_stack **stack_b);
 char				**split(char *str);
-int					ft_atoi(char *str);
+int					ft_atoi(char *str, int *check);
 int					check_flags(char *argv);
 int					list_index(t_stack **lst);
-void				*free_all(char **str, int i);
+void				free_split(char **str);
+void    			ft_lstclear(t_stack **lst, int e);
+void				free_all(char ***str, int i, int e);
+t_stack				*ft_lstnew(int value);
+void				ft_lstadd_back(t_stack **lst, int value);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:47:58 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/05 19:32:27 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/06 19:34:56 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,11 @@ static char    *substr(char const *s)
     if (!str)
         return (NULL);
     i = 0;
-    while (s[i] != ' ')
-        str[i] = s[i++];
+    while (s[i] && s[i] != ' ')
+    {
+        str[i] = s[i];
+        i++;
+    }
     str[i] = '\0';
     return (str);
 }
@@ -118,7 +121,7 @@ int ft_atoi(char *str, int *check)
     while (str[i])
     {
         res = (res * 10) + (str[i] - '0');
-        if (i == 10)
+        if (i == 11)
             *check = 1;
         i++;
     }
