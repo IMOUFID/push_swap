@@ -6,7 +6,7 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 09:10:48 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/02 14:15:59 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:15:14 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_push(t_stack **stack_from, t_stack **stack_to)
 	t_stack	*first;
 	t_stack	*second;
 
-	if (!stack_from || !stack_to || !*stack_from)
+	if (!stack_from || !*stack_from)
 		return ;
 	first = *stack_from;
 	second = first->next;

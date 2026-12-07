@@ -6,7 +6,7 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:17:10 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/06 18:38:32 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/07 16:53:39 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,13 @@ void    ft_lstclear(t_stack **lst, int e)
         free (*lst);
         *lst = tmp;
     }
-    if (e)
+    if (e == 1)
     {
         write (2, "Error\n", 6);
         exit(1);
     }
+    if (e == 2)
+        exit(0);
 }
 
 static int ft_comp(const char *str1, const char *str2)
@@ -52,9 +54,9 @@ int    check_flags(char *argv)
     if (ft_comp("--complex", argv))
         i = 3;
     if (ft_comp("--adaptive", argv))
-        i = 0;
-    if (ft_comp("--bench", argv))
         i = 4;
+    if (ft_comp("--bench", argv))
+        i = 5;
     return (i);
 }
 
@@ -87,12 +89,15 @@ int    list_index(t_stack **lst)
     return (0);
 }
 
-void    free_all(char ***str, int i, int e)
+void    free_all(char ***str, int e)
 {
-    while (i > 0)
+    int i;
+
+    i = 0;
+    while (str[i])
     {
-        i--;
         free_split(str[i]);
+        i++;
     }
     free (str);
     if (e)

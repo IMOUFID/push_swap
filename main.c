@@ -6,7 +6,7 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/06 19:40:34 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/07 17:10:54 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,16 @@ static  int app_flags(char **argv)
 {
     int i;
     int j;
+    int k;
 
     j = check_flags(argv[1]);
-    if (j == 4)
+    if (j == 5)
     {
+        k = check_flags(argv[2]);
+        if (k >= 1 && k <= 4)
+            i = 3;
+        else
+            i = 2;
     }
     if (j == 0)
         i = 1;
@@ -48,13 +54,13 @@ static void    ft_list(t_stack **lst, char ***str)
             if (check == 1)
             {
                 ft_lstclear(lst, 0);
-                free_all(str, i, 1);
+                free_all(str, 1);
             }
             j++;
         }
         i++;
     }
-    free_all(str, i, 0);
+    free_all(str, 0);
 }
 
 t_stack    *ft_lstnew(int value)
@@ -95,23 +101,27 @@ int main(int argc, char **argv)
     t_stack *lst;
 
     lst = NULL;
+    if (argv[1] == NULL)
+        return (0);
     i = app_flags(argv);
     j = 0;
-    str = malloc(sizeof(char **) * (argc - i));
+    str = malloc(sizeof(char **) * (argc - i + 1));
     if (!str)
         return (1);
     while (i < argc)
     {
         str[j] = split(argv[i]);
         if (str[j] == NULL)
-            free_all(str, j, 1);
+            free_all(str, 1);
         j++;
         i++;
     }
+    str[j] = NULL;
     ft_list(&lst, str);
     i = list_index(&lst);
     if (i)
         ft_lstclear(&lst, 1);
-    write (1, "true\n", 5);
+    ft_simple(&lst);
+    ft_lstclear(&lst, 0);
     return (0);
 }

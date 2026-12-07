@@ -6,7 +6,7 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 06:21:18 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/06 18:08:53 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/07 17:09:37 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,9 @@ int					check_flags(char *argv);
 int					list_index(t_stack **lst);
 void				free_split(char **str);
 void    			ft_lstclear(t_stack **lst, int e);
-void				free_all(char ***str, int i, int e);
+void				free_all(char ***str, int e);
 t_stack				*ft_lstnew(int value);
 void				ft_lstadd_back(t_stack **lst, int value);
+void				ft_simple(t_stack **stack_a);
 
 #endif
