@@ -1,7 +1,7 @@
 NAME = push_swap
 CC = cc 
 FLAGS = -Wall -Wextra -Werror
-SRC = atoi_split.c ft_push.c ft_reverse_r.c ft_rotate.c ft_swap.c list_index.c main.c algo_simple.c
+SRC = atoi_split.c ft_push.c ft_reverse_r.c ft_rotate.c ft_swap.c list_index.c main.c algo_simple.c algo_medium.c
 OBJ = $(SRC:.c=.o)
 all : $(NAME)
 

@@ -6,13 +6,13 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:59:42 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/07 18:52:44 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/08 12:12:23 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int lst_is_sorted(t_stack *lst)
+int lst_is_sorted(t_stack *lst)
 {
     if (!lst)
         return (1);
@@ -25,7 +25,7 @@ static int lst_is_sorted(t_stack *lst)
     return (1);
 }
 
-static int lst_len(t_stack *lst)
+int lst_len(t_stack *lst)
 {
     int i;
 
@@ -36,6 +36,33 @@ static int lst_len(t_stack *lst)
         lst = lst->next;
     }
     return (i);
+}
+
+void node_to_head(t_stack **lst, int pos, int i, int s)
+{
+    int len;
+
+    len = lst_len(*lst);
+    if (pos <= len / 2)
+    {
+        while ((*lst)->index != i)
+        {
+            if (s == 1)
+                ft_rotate_a(lst);
+            else
+                ft_rotate_b(lst);
+        }
+    }
+    else
+    {
+        while ((*lst)->index != i)
+        {
+            if (s == 1)
+                ft_reverse_ra(lst);
+            else
+                ft_reverse_rb(lst);
+        }
+    }
 }
 
 void    ft_simple(t_stack **stack_a)
@@ -53,21 +80,9 @@ void    ft_simple(t_stack **stack_a)
     {
         head = *stack_a;
         pos = 0;
-        while (head && head->index != i)
-        {
+        while (head && head->index != i && (++pos))
             head = head->next;
-            pos++;
-        }
-        if (pos <= len / 2)
-        {
-            while ((*stack_a)->index != i)
-                ft_rotate_a(stack_a);
-        }
-        else
-        {
-            while ((*stack_a)->index != i)
-                ft_reverse_ra(stack_a);
-        }
+        node_to_head(stack_a, pos, i, 1);
         if (lst_is_sorted(*stack_a))
             break;
         ft_push_b(stack_a, &stack_b);
