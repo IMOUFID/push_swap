@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_push.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 09:10:48 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/07 18:15:14 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/11 18:04:17 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,24 +21,23 @@ void	ft_push(t_stack **stack_from, t_stack **stack_to)
 		return ;
 	first = *stack_from;
 	second = first->next;
-	if (second != NULL)
-		second->prev = NULL;
 	*stack_from = second;
-	// first->prev = NULL;
 	first->next = *stack_to;
-	if (*stack_to != NULL)
-		(*stack_to)->prev = first;
 	*stack_to = first;
 }
 
-void	ft_push_a(t_stack **stack_a, t_stack **stack_b)
+void	ft_push_a(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 {
 	ft_push(stack_b, stack_a);
+	ben_op->operations++;
+	ben_op->pa++;
 	write(1, "pa\n", 3);
 }
 
-void	ft_push_b(t_stack **stack_a, t_stack **stack_b)
+void	ft_push_b(t_stack **stack_a, t_stack **stack_b, t_bench *ben_op)
 {
 	ft_push(stack_a, stack_b);
+	ben_op->operations++;
+	ben_op->pb++;
 	write(1, "pb\n", 3);
 }

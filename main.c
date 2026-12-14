@@ -3,125 +3,121 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: mbendaou <mbendaou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:57:46 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/08 12:09:58 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/14 10:07:11 by mbendaou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static  int app_flags(char **argv)
+static int	app_flags(int argc, char **argv, int *bench_mode)
 {
-    int i;
-    int j;
-    int k;
+	int	j;
 
-    j = check_flags(argv[1]);
-    if (j == 5)
-    {
-        k = check_flags(argv[2]);
-        if (k >= 1 && k <= 4)
-            i = 3;
-        else
-            i = 2;
-    }
-    if (j == 0)
-        i = 1;
-    else
-        i = 2;
-    return (i);
+	j = check_flags(argv[1]);
+	if (argc == 2 && j >= 0 && j <= 4)
+		return (2);
+	if (j == 4)
+	{
+		*bench_mode = 1;
+		j = check_flags(argv[2]);
+		if (j >= 0 && j <= 3)
+			return (3);
+		return (2);
+	}
+	else if (j >= 0 && j <= 3)
+	{
+		j = check_flags(argv[2]);
+		if (j == 4)
+		{
+			*bench_mode = 1;
+			return (3);
+		}
+		return (2);
+	}
+	return (1);
 }
 
-static void    ft_list(t_stack **lst, char ***str)
+static int	get_strategy(char **argv)
 {
-    int i;
-    int j;
-    int check;
+	int	strategy;
 
-    i = 0;
-    check = 0;
-    while (str[i])
-    {
-        j = 0;
-        while (str[i][j])
-        {
-            if (i == 0 && j == 0)
-                *lst = ft_lstnew(ft_atoi(str[0][0], &check));
-            else
-                ft_lstadd_back(lst, ft_atoi(str[i][j], &check));
-            if (check == 1)
-            {
-                ft_lstclear(lst, 0);
-                free_all(str, 1);
-            }
-            j++;
-        }
-        i++;
-    }
-    free_all(str, 0);
+	strategy = check_flags(argv[1]);
+	if (strategy == 4)
+		strategy = check_flags(argv[2]);
+	return (strategy);
 }
 
-t_stack    *ft_lstnew(int value)
+static char	***get_arg(int argc, char **argv, int i)
 {
-    t_stack *node;
-    
-    node = malloc(sizeof(t_stack));
-    if (!node)
-        return (node = NULL);
-    node->prev = NULL;
-    node->next = NULL;
-    node->value = value;
-    return (node);
+	int		j;
+	char	***str;
+
+	j = 0;
+	str = malloc(sizeof(char **) * (argc - i + 1));
+	if (str == NULL)
+		return (NULL);
+	while (i < argc)
+	{
+		str[j] = split(argv[i]);
+		if (str[j] == NULL)
+			free_all(str, 1);
+		i++;
+		j++;
+	}
+	str[j] = NULL;
+	return (str);
 }
 
-void    ft_lstadd_back(t_stack **lst, int value)
+static void	ft_flags(t_stack **a, t_stack **b, t_bench *ben_op, char **argv)
 {
-    t_stack *node;
-    t_stack *tmp;
-    
-    node = malloc(sizeof(t_stack));
-    if(!node)
-        return ;
-    tmp = *lst;
-    while (tmp->next)
-        tmp = tmp->next;
-    tmp->next = node;
-    node->prev = tmp;
-    node->next = NULL;
-    node->value = value;
+	float	ad;
+	float	d;
+	int		strategy;
+
+	ad = -2;
+	if (ben_op->bench_mode)
+		d = (ft_disorder(*a));
+	strategy = get_strategy(argv);
+	if (strategy == -1 || strategy == 0)
+	{
+		if (ft_lst_size(*a) <= 5)
+			ad = ft_adaptive_2(a, b, ben_op);
+		else
+			ad = ft_adaptive(a, b, ben_op);
+	}
+	if (choose_algorithme(a, b, strategy, ben_op) && ben_op->bench_mode)
+	{
+		print_disorder(d);
+		ft_print_bench(ben_op, strategy, ad);
+	}
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-    int i;
-    int j;
-    char ***str;
-    t_stack *lst;
+	int		i;
+	char	***str;
+	t_stack	*a;
+	t_bench	ben_op;
+	t_stack	*b;
 
-    lst = NULL;
-    if (argv[1] == NULL)
-        return (0);
-    i = app_flags(argv);
-    j = 0;
-    str = malloc(sizeof(char **) * (argc - i + 1));
-    if (!str)
-        return (1);
-    while (i < argc)
-    {
-        str[j] = split(argv[i]);
-        if (str[j] == NULL)
-            free_all(str, 1);
-        j++;
-        i++;
-    }
-    str[j] = NULL;
-    ft_list(&lst, str);
-    i = list_index(&lst);
-    if (i)
-        ft_lstclear(&lst, 1);
-    ft_simple(&lst);
-    ft_lstclear(&lst, 0);
-    return (0);
+	ben_op = (t_bench){0};
+	b = NULL;
+	if (argc <= 1)
+		return (0);
+	a = NULL;
+	i = app_flags(argc, argv, &ben_op.bench_mode);
+	if (i >= argc)
+		return (0);
+	str = get_arg(argc, argv, i);
+	if (str == NULL)
+		return (1);
+	ft_list(&a, str);
+	if (list_index(&a))
+		ft_lstclear(&a, 1);
+	ft_flags(&a, &b, &ben_op, argv);
+	ft_lstclear(&a, 0);
+	return (0);
 }
